@@ -1,0 +1,14 @@
+﻿// Copyright Jason Mao
+
+
+#include "GAS_Prototype/Public/Characters/GP_BaseCharacter.h"
+
+
+AGP_BaseCharacter::AGP_BaseCharacter()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	
+	// NOTE: Tick and refresh bone transforms whether rendered or not - for bone updates on a dedicated server
+	GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+	
+}
