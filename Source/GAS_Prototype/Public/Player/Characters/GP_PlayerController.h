@@ -1,0 +1,36 @@
+﻿// Copyright Jason Mao
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/PlayerController.h"
+#include "GP_PlayerController.generated.h"
+
+UCLASS()
+class GAS_PROTOTYPE_API AGP_PlayerController : public APlayerController
+{
+	GENERATED_BODY()
+	
+protected:
+	virtual void SetupInputComponent() override;
+	
+private:
+
+	UPROPERTY(EditDefaultsOnly, Category="GAS|Input")
+	TArray<TObjectPtr<class UInputMappingContext>> m_inputMappingContexts;
+	
+	UPROPERTY(EditDefaultsOnly, Category="GAS|Input")
+	TObjectPtr<class UInputAction> m_jumpAction;
+	
+	UPROPERTY(EditDefaultsOnly, Category="GAS|Input")
+	TObjectPtr<class UInputAction> m_moveAction;
+
+	UPROPERTY(EditDefaultsOnly, Category="GAS|Input")
+	TObjectPtr<class UInputAction> m_lookAction;
+	
+	void Jump();
+	void StopJumping();
+	void Move(const struct FInputActionValue& value);
+	void Look(const struct FInputActionValue& value);
+
+};
