@@ -10,27 +10,30 @@ UCLASS()
 class GAS_PROTOTYPE_API AGP_PlayerController : public APlayerController
 {
 	GENERATED_BODY()
-	
+
 protected:
 	virtual void SetupInputComponent() override;
-	
-private:
 
+private:
 	UPROPERTY(EditDefaultsOnly, Category="GAS|Input")
 	TArray<TObjectPtr<class UInputMappingContext>> m_inputMappingContexts;
-	
-	UPROPERTY(EditDefaultsOnly, Category="GAS|Input")
+
+	UPROPERTY(EditDefaultsOnly, Category="GAS|Input|Movement")
 	TObjectPtr<class UInputAction> m_jumpAction;
-	
-	UPROPERTY(EditDefaultsOnly, Category="GAS|Input")
+
+	UPROPERTY(EditDefaultsOnly, Category="GAS|Input|Movement")
 	TObjectPtr<class UInputAction> m_moveAction;
 
-	UPROPERTY(EditDefaultsOnly, Category="GAS|Input")
+	UPROPERTY(EditDefaultsOnly, Category="GAS|Input|Movement")
 	TObjectPtr<class UInputAction> m_lookAction;
-	
+
+	UPROPERTY(EditDefaultsOnly, Category="GAS|Input|Ability")
+	TObjectPtr<class UInputAction> m_primaryAction;
+
+
+	void Primary();
 	void Jump();
 	void StopJumping();
 	void Move(const struct FInputActionValue& value);
 	void Look(const struct FInputActionValue& value);
-
 };
