@@ -35,7 +35,7 @@ void AGP_PlayerController::SetupInputComponent()
 
 void AGP_PlayerController::Primary()
 {
-	GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Green, TEXT("Hello"));
+	// GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Green, TEXT("Hello"));
 }
 
 

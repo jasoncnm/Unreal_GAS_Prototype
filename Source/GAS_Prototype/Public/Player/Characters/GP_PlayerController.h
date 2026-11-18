@@ -29,7 +29,7 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category="GAS|Input|Movement")
 	TObjectPtr<class UInputAction> m_lookAction;
 
-	UPROPERTY(EditDefaultsOnly, Category="GAS|Input|Ability")
+	UPROPERTY(EditDefaultsOnly, Category="GAS|Input|Abilities")
 	TObjectPtr<class UInputAction> m_primaryAction;
 
 
