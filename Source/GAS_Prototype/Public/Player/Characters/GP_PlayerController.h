@@ -6,6 +6,8 @@
 #include "GameFramework/PlayerController.h"
 #include "GP_PlayerController.generated.h"
 
+class UAbilitySystemComponent;
+
 UCLASS()
 class GAS_PROTOTYPE_API AGP_PlayerController : public APlayerController
 {
