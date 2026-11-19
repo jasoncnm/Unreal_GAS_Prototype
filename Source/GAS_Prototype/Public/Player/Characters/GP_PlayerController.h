@@ -33,8 +33,16 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category="GAS|Input|Abilities")
 	TObjectPtr<class UInputAction> m_primaryAction;
 
+	UPROPERTY(EditDefaultsOnly, Category="GAS|Input|Abilities")
+	TObjectPtr<class UInputAction> m_secondaryAction;
+
+	UPROPERTY(EditDefaultsOnly, Category="GAS|Input|Abilities")
+	TObjectPtr<class UInputAction> m_tertiaryAction;
+
 
 	void Primary();
+	void Secondary();
+	void Tertiary();
 	void ActivateAbility(FGameplayTag abilityTag) const;
 	void Jump();
 	void StopJumping();

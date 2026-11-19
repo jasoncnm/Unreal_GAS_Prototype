@@ -34,11 +34,23 @@ void AGP_PlayerController::SetupInputComponent()
 
 	// Setup Ability Input Actions
 	enhanceInputComponent->BindAction(m_primaryAction, ETriggerEvent::Started, this, &AGP_PlayerController::Primary);
+	enhanceInputComponent->BindAction(m_secondaryAction, ETriggerEvent::Started, this, &AGP_PlayerController::Secondary);
+	enhanceInputComponent->BindAction(m_tertiaryAction, ETriggerEvent::Started, this, &AGP_PlayerController::Tertiary);
 }
 
 void AGP_PlayerController::Primary()
 {
 	ActivateAbility(GPTags::GPAbilities::Primary);
+}
+
+void AGP_PlayerController::Secondary()
+{
+	ActivateAbility(GPTags::GPAbilities::Secondary);
+}
+
+void AGP_PlayerController::Tertiary()
+{
+	ActivateAbility(GPTags::GPAbilities::Tertiary);
 }
 
 void AGP_PlayerController::ActivateAbility(FGameplayTag abilityTag) const
