@@ -33,7 +33,7 @@ void AGP_PlayerController::SetupInputComponent()
 	enhanceInputComponent->BindAction(m_lookAction, ETriggerEvent::Triggered, this, &AGP_PlayerController::Look);
 
 	// Setup Ability Input Actions
-	enhanceInputComponent->BindAction(m_primaryAction, ETriggerEvent::Started, this, &AGP_PlayerController::Primary);
+	enhanceInputComponent->BindAction(m_primaryAction, ETriggerEvent::Triggered, this, &AGP_PlayerController::Primary);
 	enhanceInputComponent->BindAction(m_secondaryAction, ETriggerEvent::Started, this, &AGP_PlayerController::Secondary);
 	enhanceInputComponent->BindAction(m_tertiaryAction, ETriggerEvent::Started, this, &AGP_PlayerController::Tertiary);
 }
