@@ -3,10 +3,13 @@
 
 #include "Player/Characters/GP_PlayerController.h"
 
+#include "AbilitySystemBlueprintLibrary.h"
+#include "AbilitySystemComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputMappingContext.h"
 #include "GameFramework/Character.h"
+#include "GameplayTag/GPTags.h"
 
 void AGP_PlayerController::SetupInputComponent()
 {
@@ -35,7 +38,15 @@ void AGP_PlayerController::SetupInputComponent()
 
 void AGP_PlayerController::Primary()
 {
-	// GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Green, TEXT("Hello"));
+	ActivateAbility(GPTags::GPAbilities::Primary);
+}
+
+void AGP_PlayerController::ActivateAbility(FGameplayTag abilityTag) const
+{
+	UAbilitySystemComponent* asc = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(GetPawn());
+	if (!IsValid(asc)) return;
+	
+	asc->TryActivateAbilitiesByTag(abilityTag.GetSingleTagContainer());
 }
 
 

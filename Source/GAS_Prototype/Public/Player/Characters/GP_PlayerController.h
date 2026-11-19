@@ -6,6 +6,7 @@
 #include "GameFramework/PlayerController.h"
 #include "GP_PlayerController.generated.h"
 
+struct FGameplayTag;
 class UAbilitySystemComponent;
 
 UCLASS()
@@ -34,6 +35,7 @@ private:
 
 
 	void Primary();
+	void ActivateAbility(FGameplayTag abilityTag) const;
 	void Jump();
 	void StopJumping();
 	void Move(const struct FInputActionValue& value);
