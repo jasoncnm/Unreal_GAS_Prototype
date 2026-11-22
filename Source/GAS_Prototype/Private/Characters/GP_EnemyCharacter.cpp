@@ -1,0 +1,36 @@
+﻿// Copyright Jason Mao
+
+
+#include "Characters/GP_EnemyCharacter.h"
+
+#include "AbilitySystemComponent.h"
+
+
+// Sets default values
+AGP_EnemyCharacter::AGP_EnemyCharacter()
+{
+	PrimaryActorTick.bCanEverTick = false;
+	
+	m_abilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>("AbilitySystemComponent");
+	m_abilitySystemComponent->SetIsReplicated(true);
+	m_abilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Minimal);
+	
+}
+
+UAbilitySystemComponent* AGP_EnemyCharacter::GetAbilitySystemComponent() const
+{
+	return m_abilitySystemComponent;
+}
+
+// Called when the game starts or when spawned
+void AGP_EnemyCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+	
+	if (!IsValid(m_abilitySystemComponent)) return;
+	m_abilitySystemComponent->InitAbilityActorInfo(this, this);
+	
+	if (!HasAuthority()) return;
+	
+	GiveStartUpAbilities();
+}
