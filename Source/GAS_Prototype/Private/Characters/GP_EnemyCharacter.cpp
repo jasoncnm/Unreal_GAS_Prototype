@@ -3,7 +3,7 @@
 
 #include "Characters/GP_EnemyCharacter.h"
 
-#include "AbilitySystemComponent.h"
+#include "AbilitySystem/GP_AbilitySystemComponent.h"
 
 
 // Sets default values
@@ -11,7 +11,7 @@ AGP_EnemyCharacter::AGP_EnemyCharacter()
 {
 	PrimaryActorTick.bCanEverTick = false;
 	
-	m_abilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>("AbilitySystemComponent");
+	m_abilitySystemComponent = CreateDefaultSubobject<UGP_AbilitySystemComponent>("AbilitySystemComponent");
 	m_abilitySystemComponent->SetIsReplicated(true);
 	m_abilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Minimal);
 	

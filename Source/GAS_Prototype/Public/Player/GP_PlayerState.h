@@ -7,7 +7,6 @@
 #include "GameFramework/PlayerState.h"
 #include "GP_PlayerState.generated.h"
 
-class UAbilitySystemComponent;
 
 UCLASS()
 class GAS_PROTOTYPE_API AGP_PlayerState : public APlayerState, public IAbilitySystemInterface
