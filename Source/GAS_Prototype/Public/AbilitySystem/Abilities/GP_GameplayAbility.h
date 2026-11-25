@@ -16,6 +16,12 @@ class GAS_PROTOTYPE_API UGP_GameplayAbility : public UGameplayAbility
 	
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="GAS|Debug")
-	bool drawDebug = false;
+	bool m_drawDebug = false;
+	
+	virtual void ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo,
+		const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData) override;
+	
+	virtual void EndAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo,
+		const FGameplayAbilityActivationInfo ActivationInfo, bool bReplicateEndAbility, bool bWasCancelled) override;
 	
 };
