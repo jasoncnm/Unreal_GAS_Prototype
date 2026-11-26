@@ -16,6 +16,18 @@ void AGP_BaseCharacter::GiveStartUpAbilities()
 	}
 }
 
+void AGP_BaseCharacter::InitializeAttributes() const
+{
+	checkf(IsValid(m_initializeAttributeEffect), TEXT("InitializeAttributEffect not set."));
+
+	FGameplayEffectContextHandle contextHandle = GetAbilitySystemComponent()->MakeEffectContext();
+	FGameplayEffectSpecHandle specHandle =
+		GetAbilitySystemComponent()->MakeOutgoingSpec(m_initializeAttributeEffect, 1.f, contextHandle);
+	GetAbilitySystemComponent()->ApplyGameplayEffectSpecToSelf(*specHandle.Data.Get());
+	
+		
+}
+
 AGP_BaseCharacter::AGP_BaseCharacter()
 {
 	PrimaryActorTick.bCanEverTick = true;

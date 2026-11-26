@@ -4,6 +4,7 @@
 #include "Characters/GP_EnemyCharacter.h"
 
 #include "AbilitySystem/GP_AbilitySystemComponent.h"
+#include "AbilitySystem/GP_AttributeSet.h"
 
 
 // Sets default values
@@ -15,6 +16,7 @@ AGP_EnemyCharacter::AGP_EnemyCharacter()
 	m_abilitySystemComponent->SetIsReplicated(true);
 	m_abilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Minimal);
 	
+	m_attributeSet = CreateDefaultSubobject<UGP_AttributeSet>("m_attributeSet");
 }
 
 UAbilitySystemComponent* AGP_EnemyCharacter::GetAbilitySystemComponent() const
@@ -33,4 +35,5 @@ void AGP_EnemyCharacter::BeginPlay()
 	if (!HasAuthority()) return;
 	
 	GiveStartUpAbilities();
+	InitializeAttributes();
 }

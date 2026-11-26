@@ -6,6 +6,8 @@
 #include "GP_BaseCharacter.h"
 #include "GP_EnemyCharacter.generated.h"
 
+class UAttributeSet;
+
 UCLASS()
 class GAS_PROTOTYPE_API AGP_EnemyCharacter : public AGP_BaseCharacter
 {
@@ -24,5 +26,8 @@ private:
 	
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UAbilitySystemComponent> m_abilitySystemComponent;
+
+	UPROPERTY()
+	TObjectPtr<UAttributeSet> m_attributeSet;
 
 };
