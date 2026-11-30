@@ -17,7 +17,7 @@ public:
 	// Sets default values for this character's properties
 	AGP_EnemyCharacter();
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
-
+	virtual UAttributeSet* GetAttributeSet() const override;
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

@@ -24,13 +24,18 @@ UAbilitySystemComponent* AGP_EnemyCharacter::GetAbilitySystemComponent() const
 	return m_abilitySystemComponent;
 }
 
-// Called when the game starts or when spawned
+UAttributeSet* AGP_EnemyCharacter::GetAttributeSet() const
+{
+	return m_attributeSet;
+}
+
 void AGP_EnemyCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	
 	if (!IsValid(m_abilitySystemComponent)) return;
 	m_abilitySystemComponent->InitAbilityActorInfo(this, this);
+	OnASCInitilized.Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
 	
 	if (!HasAuthority()) return;
 	

@@ -49,6 +49,9 @@ void AGP_PlayerCharacter::PossessedBy(AController* NewController)
 	if (!IsValid(GetAbilitySystemComponent()) || !HasAuthority()) return;
 
 	GetAbilitySystemComponent()->InitAbilityActorInfo(GetPlayerState(), this);
+	
+	OnASCInitilized.Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
+	
 	GiveStartUpAbilities();
 	InitializeAttributes();
 }
@@ -60,6 +63,7 @@ void AGP_PlayerCharacter::OnRep_PlayerState()
 	if (!IsValid(GetAbilitySystemComponent())) return;
 
 	GetAbilitySystemComponent()->InitAbilityActorInfo(GetPlayerState(), this);
+	OnASCInitilized.Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
 }
 
 UAbilitySystemComponent* AGP_PlayerCharacter::GetAbilitySystemComponent() const
@@ -68,4 +72,12 @@ UAbilitySystemComponent* AGP_PlayerCharacter::GetAbilitySystemComponent() const
 	if (!IsValid(playerState)) return nullptr;
 
 	return playerState->GetAbilitySystemComponent();
+}
+
+UAttributeSet* AGP_PlayerCharacter::GetAttributeSet() const
+{
+	AGP_PlayerState* playerState = Cast<AGP_PlayerState>(GetPlayerState());
+	if (!IsValid(playerState)) return nullptr;
+
+	return playerState->GetAttributeSet();
 }

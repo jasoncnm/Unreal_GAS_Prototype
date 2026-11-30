@@ -20,7 +20,7 @@ class GAS_PROTOTYPE_API UGP_AttributeSet : public UAttributeSet
 
 public:
 	virtual void GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const override;
-
+	
 	// Health Attribute 
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing= OnRep_Health)
 	FGameplayAttributeData Health;

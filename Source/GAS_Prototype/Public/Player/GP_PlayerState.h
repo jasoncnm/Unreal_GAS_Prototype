@@ -25,4 +25,6 @@ private:
 public:
 	AGP_PlayerState();
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;	
+	
+	UAttributeSet* GetAttributeSet() const { return m_attributeSet; }
 };
