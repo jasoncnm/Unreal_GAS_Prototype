@@ -26,9 +26,13 @@ private:
 	TWeakObjectPtr<UGP_AbilitySystemComponent> m_abilitySystemComponent;
 	TWeakObjectPtr<UGP_AttributeSet> m_attributeSet;
 	
+	void InitializeAttributeDelegate();
 	void InitAbilitySystemData();
 	bool IsASCInitialized() const;
 	
 	UFUNCTION()
 	void OnASCInitialized(UAbilitySystemComponent* ASC, UAttributeSet * AS);
+	
+	UFUNCTION()
+	void BindToAttributeChanges();
 };

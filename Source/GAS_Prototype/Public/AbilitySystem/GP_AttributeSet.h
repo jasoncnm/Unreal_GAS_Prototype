@@ -13,6 +13,8 @@
  GAMEPLAYATTRIBUTE_VALUE_SETTER(PropertyName) \
  GAMEPLAYATTRIBUTE_VALUE_INITTER(PropertyName)
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FAttributeInitialized);
+
 UCLASS()
 class GAS_PROTOTYPE_API UGP_AttributeSet : public UAttributeSet
 {
@@ -20,6 +22,16 @@ class GAS_PROTOTYPE_API UGP_AttributeSet : public UAttributeSet
 
 public:
 	virtual void GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const override;
+	virtual void PostAttributeChange(const FGameplayAttribute& Attribute, float OldValue, float NewValue) override;
+	
+	UPROPERTY(BlueprintAssignable)
+	FAttributeInitialized OnAttributeInitialized;
+	
+	UPROPERTY(ReplicatedUsing=OnRep_AttributeInitialized)
+	bool bAttributeInitialized;
+	
+	UFUNCTION()
+	void OnRep_AttributeInitialized();
 	
 	// Health Attribute 
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing= OnRep_Health)

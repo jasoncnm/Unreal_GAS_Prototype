@@ -13,6 +13,27 @@ void UGP_AttributeSet::GetLifetimeReplicatedProps(TArray<class FLifetimeProperty
 	DOREPLIFETIME_CONDITION_NOTIFY(ThisClass, MaxHealth, COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(ThisClass, Mana, COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(ThisClass, MaxMana, COND_None, REPNOTIFY_Always);
+	
+	DOREPLIFETIME(ThisClass, bAttributeInitialized);
+}
+
+void UGP_AttributeSet::PostAttributeChange(const FGameplayAttribute& Attribute, float OldValue, float NewValue)
+{
+	Super::PostAttributeChange(Attribute, OldValue, NewValue);
+	
+	if (!bAttributeInitialized)
+	{
+		bAttributeInitialized = true;
+		OnAttributeInitialized.Broadcast();
+	}
+}
+
+void UGP_AttributeSet::OnRep_AttributeInitialized()
+{
+	if (bAttributeInitialized)
+	{
+		OnAttributeInitialized.Broadcast();
+	}
 }
 
 void UGP_AttributeSet::OnRep_Health(const FGameplayAttributeData& OldValue)
