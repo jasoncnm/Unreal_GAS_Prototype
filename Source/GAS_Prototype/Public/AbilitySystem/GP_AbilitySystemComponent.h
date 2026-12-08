@@ -15,6 +15,13 @@ public:
 	virtual void OnGiveAbility(FGameplayAbilitySpec& AbilitySpec) override;
 	virtual void OnRep_ActivateAbilities() override;
 	
+	UFUNCTION(BlueprintCallable, Category="GAS|Abilities")
+	void SetAbilityLevel(TSubclassOf<UGameplayAbility> abilityClass, int32 level);
+
+	UFUNCTION(BlueprintCallable, Category="GAS|Abilities")
+	void AddAbilityLevel(TSubclassOf<UGameplayAbility> abilityClass, int32 level = 1);
+
+	
 private:
 	void HandleAutoActivatedAbility(const FGameplayAbilitySpec& AbilitySpec);
 };

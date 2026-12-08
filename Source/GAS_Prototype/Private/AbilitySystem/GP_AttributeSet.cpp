@@ -17,10 +17,8 @@ void UGP_AttributeSet::GetLifetimeReplicatedProps(TArray<class FLifetimeProperty
 	DOREPLIFETIME(ThisClass, bAttributeInitialized);
 }
 
-void UGP_AttributeSet::PostAttributeChange(const FGameplayAttribute& Attribute, float OldValue, float NewValue)
+void UGP_AttributeSet::PostAttributeInitialized()
 {
-	Super::PostAttributeChange(Attribute, OldValue, NewValue);
-	
 	if (!bAttributeInitialized)
 	{
 		bAttributeInitialized = true;

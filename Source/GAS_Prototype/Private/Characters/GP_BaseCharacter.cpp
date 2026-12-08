@@ -3,6 +3,7 @@
 
 #include "GAS_Prototype/Public/Characters/GP_BaseCharacter.h"
 #include "AbilitySystemComponent.h"
+#include "AbilitySystem/GP_AttributeSet.h"
 
 
 void AGP_BaseCharacter::GiveStartUpAbilities()
@@ -24,8 +25,8 @@ void AGP_BaseCharacter::InitializeAttributes() const
 	FGameplayEffectSpecHandle specHandle =
 		GetAbilitySystemComponent()->MakeOutgoingSpec(m_initializeAttributeEffect, 1.f, contextHandle);
 	GetAbilitySystemComponent()->ApplyGameplayEffectSpecToSelf(*specHandle.Data.Get());
-	
-		
+
+	Cast<UGP_AttributeSet>(GetAttributeSet())->PostAttributeInitialized();
 }
 
 AGP_BaseCharacter::AGP_BaseCharacter()

@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "AttributeSet.h"
 #include "Components/WidgetComponent.h"
 #include "GP_WidgetComponent.generated.h"
 
@@ -20,6 +21,9 @@ class GAS_PROTOTYPE_API UGP_WidgetComponent : public UWidgetComponent
 
 protected:
 	virtual void BeginPlay() override;
+
+	UPROPERTY(EditAnywhere, meta = (DisplayName = "Attribute Map"))
+	TMap<FGameplayAttribute, FGameplayAttribute> m_attributeMap;
 	
 private:
 	TWeakObjectPtr<AGP_BaseCharacter> m_character;
@@ -28,6 +32,8 @@ private:
 	
 	void InitializeAttributeDelegate();
 	void InitAbilitySystemData();
+	void BindWidgetToAttributeChanges(UWidget* widgetObject,
+	                                  const TTuple<FGameplayAttribute, FGameplayAttribute>& pair) const;
 	bool IsASCInitialized() const;
 	
 	UFUNCTION()

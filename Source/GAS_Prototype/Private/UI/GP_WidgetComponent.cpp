@@ -5,8 +5,9 @@
 
 #include "AbilitySystem/GP_AbilitySystemComponent.h"
 #include "AbilitySystem/GP_AttributeSet.h"
+#include "Blueprint/WidgetTree.h"
 #include "Characters/GP_BaseCharacter.h"
-#include "DynamicMesh/DynamicMesh3.h"
+#include "UI/GP_AttributeWidget.h"
 
 // Called when the game starts
 void UGP_WidgetComponent::BeginPlay()
@@ -18,7 +19,7 @@ void UGP_WidgetComponent::BeginPlay()
 		m_character->OnASCInitilized.AddDynamic(this, &ThisClass::OnASCInitialized);
 		return;
 	}
-	
+
 	InitializeAttributeDelegate();
 }
 
@@ -50,7 +51,7 @@ void UGP_WidgetComponent::OnASCInitialized(UAbilitySystemComponent* ASC, UAttrib
 {
 	m_abilitySystemComponent = Cast<UGP_AbilitySystemComponent>(ASC);
 	m_attributeSet = Cast<UGP_AttributeSet>(AS);
-	
+
 	if (!IsASCInitialized()) return;
 	InitializeAttributeDelegate();
 }
@@ -58,9 +59,30 @@ void UGP_WidgetComponent::OnASCInitialized(UAbilitySystemComponent* ASC, UAttrib
 void UGP_WidgetComponent::BindToAttributeChanges()
 {
 	printf("BindToAttributeChanges\n");
-	
-	// TODO: List for changes to Gamplay attributes and update widget accordingly
-	
+
+	for (const TTuple<FGameplayAttribute, FGameplayAttribute>& pair : m_attributeMap)
+	{
+		BindWidgetToAttributeChanges(GetUserWidgetObject(), pair); // for checking the own widget object
+		// Otherwise loop over all children on the owned set, and do the same for them
+		GetUserWidgetObject()->WidgetTree->ForEachWidget([this, &pair](UWidget * childWidget)
+		{
+			BindWidgetToAttributeChanges(childWidget, pair);
+		});
+	}
 }
 
+void UGP_WidgetComponent::BindWidgetToAttributeChanges(UWidget* widgetObject,
+                                                       const TTuple<FGameplayAttribute, FGameplayAttribute>& pair) const
+{
+	UGP_AttributeWidget* attributeWidget = Cast<UGP_AttributeWidget>(widgetObject); 
+	if (!IsValid(attributeWidget)) return; // We only care about GP_AttributeWidget
+	if (!attributeWidget->MatchesAttributes(pair)) return; // Only Subscribe for matching Attributes
 
+	attributeWidget->OnAttributeChanged(pair, m_attributeSet.Get()); // for initial values
+	m_abilitySystemComponent->GetGameplayAttributeValueChangeDelegate(pair.Key).AddLambda(
+		[this, attributeWidget, &pair](const FOnAttributeChangeData& attributeChangeData)
+		{
+			attributeWidget->OnAttributeChanged(pair, m_attributeSet.Get()); // for change during the game
+		});
+
+}
