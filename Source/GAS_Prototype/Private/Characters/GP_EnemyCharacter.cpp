@@ -41,4 +41,10 @@ void AGP_EnemyCharacter::BeginPlay()
 	
 	GiveStartUpAbilities();
 	InitializeAttributes();
+	
+	UGP_AttributeSet* GP_AttributeSet = Cast<UGP_AttributeSet>(GetAttributeSet());
+	if (!IsValid(GP_AttributeSet)) return;
+	GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(GP_AttributeSet->GetHealthAttribute())
+	                           .AddUObject(this, &ThisClass::OnHealthChanged);
+	
 }

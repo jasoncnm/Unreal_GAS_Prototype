@@ -11,10 +11,12 @@ UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
 class GAS_PROTOTYPE_API UGP_AbilitySystemComponent : public UAbilitySystemComponent
 {
 	GENERATED_BODY()
-public:
+	
+protected:
 	virtual void OnGiveAbility(FGameplayAbilitySpec& AbilitySpec) override;
 	virtual void OnRep_ActivateAbilities() override;
 	
+public:
 	UFUNCTION(BlueprintCallable, Category="GAS|Abilities")
 	void SetAbilityLevel(TSubclassOf<UGameplayAbility> abilityClass, int32 level);
 

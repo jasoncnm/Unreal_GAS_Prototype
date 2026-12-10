@@ -54,6 +54,12 @@ void AGP_PlayerCharacter::PossessedBy(AController* NewController)
 	
 	GiveStartUpAbilities();
 	InitializeAttributes();
+	
+	UGP_AttributeSet* GP_AttributeSet = Cast<UGP_AttributeSet>(GetAttributeSet());
+	if (!IsValid(GP_AttributeSet)) return;
+	GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(GP_AttributeSet->GetHealthAttribute())
+							   .AddUObject(this, &ThisClass::OnHealthChanged);
+
 }
 
 void AGP_PlayerCharacter::OnRep_PlayerState()
@@ -64,6 +70,12 @@ void AGP_PlayerCharacter::OnRep_PlayerState()
 
 	GetAbilitySystemComponent()->InitAbilityActorInfo(GetPlayerState(), this);
 	OnASCInitilized.Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
+	
+	UGP_AttributeSet* GP_AttributeSet = Cast<UGP_AttributeSet>(GetAttributeSet());
+	if (!IsValid(GP_AttributeSet)) return;
+	GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(GP_AttributeSet->GetHealthAttribute())
+							   .AddUObject(this, &ThisClass::OnHealthChanged);
+
 }
 
 UAbilitySystemComponent* AGP_PlayerCharacter::GetAbilitySystemComponent() const

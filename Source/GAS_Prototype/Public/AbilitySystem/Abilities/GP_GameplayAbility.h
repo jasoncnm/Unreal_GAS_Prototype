@@ -15,7 +15,7 @@ class GAS_PROTOTYPE_API UGP_GameplayAbility : public UGameplayAbility
 	GENERATED_BODY()
 	
 public:
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="GAS|Debug")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="GAS|Debug", meta = (DisplayName = "Draw Debug"))
 	bool m_drawDebug = false;
 	
 	virtual void ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo,

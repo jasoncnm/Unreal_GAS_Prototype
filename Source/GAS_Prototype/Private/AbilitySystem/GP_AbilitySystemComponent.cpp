@@ -4,7 +4,6 @@
 #include "AbilitySystem/GP_AbilitySystemComponent.h"
 
 #include "GameplayTag/GPTags.h"
-#include "Iris/ReplicationState/ReplicationStateUtil.h"
 
 void UGP_AbilitySystemComponent::OnGiveAbility(FGameplayAbilitySpec& AbilitySpec)
 {
@@ -41,8 +40,8 @@ void UGP_AbilitySystemComponent::AddAbilityLevel(TSubclassOf<UGameplayAbility> a
 {
 	if (!IsValid(GetAvatarActor())) return;
 	if (!GetAvatarActor()->HasAuthority()) return;
-	
-	if (FGameplayAbilitySpec * abilitySpec = FindAbilitySpecFromClass(abilityClass))
+
+	if (FGameplayAbilitySpec* abilitySpec = FindAbilitySpecFromClass(abilityClass))
 	{
 		abilitySpec->Level += level;
 		MarkAbilitySpecDirty(*abilitySpec);

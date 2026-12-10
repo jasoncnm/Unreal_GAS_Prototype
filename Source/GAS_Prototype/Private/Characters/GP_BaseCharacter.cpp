@@ -4,6 +4,7 @@
 #include "GAS_Prototype/Public/Characters/GP_BaseCharacter.h"
 #include "AbilitySystemComponent.h"
 #include "AbilitySystem/GP_AttributeSet.h"
+#include "Net/UnrealNetwork.h"
 
 
 void AGP_BaseCharacter::GiveStartUpAbilities()
@@ -29,6 +30,25 @@ void AGP_BaseCharacter::InitializeAttributes() const
 	Cast<UGP_AttributeSet>(GetAttributeSet())->PostAttributeInitialized();
 }
 
+void AGP_BaseCharacter::ResetAttributes()
+{
+	checkf(IsValid(m_resetAttributeEffect), TEXT("ResetAttribteEffect not set."));
+
+	FGameplayEffectContextHandle contextHandle = GetAbilitySystemComponent()->MakeEffectContext();
+	FGameplayEffectSpecHandle specHandle =
+		GetAbilitySystemComponent()->MakeOutgoingSpec(m_resetAttributeEffect, 1.f, contextHandle);
+	GetAbilitySystemComponent()->ApplyGameplayEffectSpecToSelf(*specHandle.Data.Get());
+	
+}
+
+void AGP_BaseCharacter::OnHealthChanged(const FOnAttributeChangeData& attributeChangeData)
+{
+	if (attributeChangeData.NewValue <= 0.f)
+	{
+		HandleDeath();
+	}
+}
+
 AGP_BaseCharacter::AGP_BaseCharacter()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -41,4 +61,26 @@ AGP_BaseCharacter::AGP_BaseCharacter()
 UAbilitySystemComponent* AGP_BaseCharacter::GetAbilitySystemComponent() const
 {
 	return nullptr;
+}
+
+void AGP_BaseCharacter::HandleRespawn()
+{
+	bAlive = true;
+}
+
+void AGP_BaseCharacter::HandleDeath()
+{
+	bAlive = false;
+	
+	if (IsValid(GEngine))
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 3.f, FColor::Red,
+		                                 FString::Printf(TEXT("%s has died!"), *GetName()));
+	}
+}
+
+void AGP_BaseCharacter::GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+	DOREPLIFETIME(ThisClass, bAlive);
 }
