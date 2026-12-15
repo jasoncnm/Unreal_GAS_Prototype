@@ -3,6 +3,9 @@
 
 #include "Util/GP_BlueprintLibrary.h"
 
+#include "Characters/GP_BaseCharacter.h"
+#include "Kismet/GameplayStatics.h"
+
 EHitDirection UGP_BlueprintLibrary::GetHitDirection(FVector targetForward, FVector toInstigator)
 {
 	const float dot = FVector::DotProduct(targetForward, toInstigator);
@@ -37,6 +40,37 @@ FName UGP_BlueprintLibrary::GetHitDirectionName(EHitDirection hitDirection)
 	case EHitDirection::Back: return FName("Back");
 	default: return FName("None");
 	}
+}
+
+FClosestActorWithTagResult UGP_BlueprintLibrary::FindClosestActorWithTag(const UObject* worldContextObject,
+                                                                         const FVector& origin, const FName& tag)
+{
+	TArray<AActor*> actorsWithTag;
+	UGameplayStatics::GetAllActorsWithTag(worldContextObject, tag, actorsWithTag);
+	
+	float closestDistance = TNumericLimits<float>::Max();
+	AActor* closestActor = nullptr;
+	
+	for (AActor* actor : actorsWithTag)
+	{
+		if (!IsValid(actor)) continue;
+		
+		AGP_BaseCharacter * baseCharacter = Cast<AGP_BaseCharacter>(actor);
+		if (!IsValid(baseCharacter) || !baseCharacter->IsAlive()) continue;
+		
+		float distance = FVector::Dist(origin, actor->GetActorLocation());
+		if (distance < closestDistance)
+		{
+			closestDistance = distance;
+			closestActor = actor;
+		}
+	}
+	
+	FClosestActorWithTagResult result;
+	result.actor = closestActor;
+	result.distance = closestDistance;
+	
+	return result;
 }
 
 

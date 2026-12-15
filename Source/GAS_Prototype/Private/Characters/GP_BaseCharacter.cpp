@@ -7,6 +7,11 @@
 #include "Net/UnrealNetwork.h"
 
 
+namespace GASTags
+{
+	const FName player = FName("Player");
+}
+
 void AGP_BaseCharacter::GiveStartUpAbilities()
 {
 	if (!IsValid(GetAbilitySystemComponent())) return;

@@ -7,6 +7,11 @@
 #include "GameFramework/Character.h"
 #include "GP_BaseCharacter.generated.h"
 
+namespace GASTags
+{
+	extern GAS_PROTOTYPE_API const FName player;
+}
+
 struct FOnAttributeChangeData;
 class UAttributeSet;
 class UGameplayEffect;

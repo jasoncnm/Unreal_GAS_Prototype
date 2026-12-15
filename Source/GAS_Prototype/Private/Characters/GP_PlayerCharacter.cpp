@@ -40,6 +40,8 @@ AGP_PlayerCharacter::AGP_PlayerCharacter()
 	m_followCamera = CreateDefaultSubobject<UCameraComponent>("m_followCamera");
 	m_followCamera->SetupAttachment(m_cameraBoom, USpringArmComponent::SocketName);
 	m_followCamera->bUsePawnControlRotation = false;
+	
+	Tags.Add(GASTags::player);
 }
 
 void AGP_PlayerCharacter::PossessedBy(AController* NewController)
