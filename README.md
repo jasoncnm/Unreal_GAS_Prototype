@@ -1,3 +1,7 @@
-# GAS_Prototype
+# Unreal Engine Gameplay Ability System Prototype
 
-Developed with Unreal Engine 5
+## Overview
+
+This project demonstrates how to integrate GAS into a third-person multiplayer RPG gameplay system.
+The prototype also includes combat abilities, directional hit reactions, and UI integration.
+
