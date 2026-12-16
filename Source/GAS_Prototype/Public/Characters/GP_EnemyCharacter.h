@@ -18,9 +18,21 @@ public:
 	AGP_EnemyCharacter();
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 	virtual UAttributeSet* GetAttributeSet() const override;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GAS|AI", meta = (DisplayName = "Acceptance Radius"))
+	float m_acceptanceRadius{500.f};
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GAS|AI", meta = (DisplayName = "Min Attack Delay"))
+	float m_minAttackDelay{.1f};
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GAS|AI", meta = (DisplayName = "Max Attack Delay"))
+	float m_maxAttackDelay{.5f};
+	
+	
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	virtual void HandleDeath() override;
 	
 private:
 	

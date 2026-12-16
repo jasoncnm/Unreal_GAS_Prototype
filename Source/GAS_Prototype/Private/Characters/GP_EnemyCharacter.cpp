@@ -5,6 +5,7 @@
 
 #include "AbilitySystem/GP_AbilitySystemComponent.h"
 #include "AbilitySystem/GP_AttributeSet.h"
+#include "Runtime/AIModule/Classes/AIController.h"
 
 
 // Sets default values
@@ -46,5 +47,15 @@ void AGP_EnemyCharacter::BeginPlay()
 	if (!IsValid(GP_AttributeSet)) return;
 	GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(GP_AttributeSet->GetHealthAttribute())
 	                           .AddUObject(this, &ThisClass::OnHealthChanged);
+	
+}
+
+void AGP_EnemyCharacter::HandleDeath()
+{
+	Super::HandleDeath();
+	
+	AAIController * aiController = GetController<AAIController>();
+	if (!IsValid(aiController)) return;
+	aiController->StopMovement();
 	
 }
