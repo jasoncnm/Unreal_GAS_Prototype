@@ -10,6 +10,12 @@ namespace GPTags
 		UE_DEFINE_GAMEPLAY_TAG_COMMENT(ActivateOnGiven,
 		                               "GPTags.GPAbilities.ActivateOnGiven",
 		                               "Tag for Abilities that should activate immediately once given");
+		
+		namespace Enemy
+		{
+			UE_DEFINE_GAMEPLAY_TAG_COMMENT(Attack, "GPTags.GPAbilities.Enemy.Attack", "Tag for the Enemy Attack Ability");
+		}
+
 	}
 
 	namespace Events
@@ -20,6 +26,8 @@ namespace GPTags
 		{
 			UE_DEFINE_GAMEPLAY_TAG_COMMENT(HitReact, "GPTags.Events.Enemy.HitReact",
 			                               "Tag for the Enemy HitReact Event");
+			UE_DEFINE_GAMEPLAY_TAG_COMMENT(EndAttack, "GPTags.Events.Enemy.EndAttack",
+										   "Tag for the Enemy When ending attack");
 		}
 	}
 }

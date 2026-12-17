@@ -27,7 +27,9 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GAS|AI", meta = (DisplayName = "Max Attack Delay"))
 	float m_maxAttackDelay{.5f};
-	
+
+	UFUNCTION(BlueprintImplementableEvent)
+	float GetTimelineLength();
 	
 protected:
 	// Called when the game starts or when spawned

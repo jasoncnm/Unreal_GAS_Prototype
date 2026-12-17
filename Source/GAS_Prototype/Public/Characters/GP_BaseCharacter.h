@@ -61,5 +61,8 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category="GAS|Attributes")
 	void ResetAttributes();
+	
+	UFUNCTION(BlueprintImplementableEvent)
+	void RotateToTarget(AActor* rotateTarget);
 };
 

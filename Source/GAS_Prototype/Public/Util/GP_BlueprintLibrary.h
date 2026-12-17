@@ -30,7 +30,8 @@ UCLASS()
 class GAS_PROTOTYPE_API UGP_BlueprintLibrary : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
-	
+
+public:
 	UFUNCTION(BlueprintPure)
 	static EHitDirection GetHitDirection(FVector targetForward, FVector toInstigator); 
 	
