@@ -9,7 +9,7 @@
 #include "GameplayTag/GPTags.h"
 #include "Kismet/KismetSystemLibrary.h"
 
-TArray<FHitResult> UGP_MeleeAttack::PerformSphereTrace(USkeletalMeshComponent* meshComp)
+TArray<FHitResult> UGP_MeleeAttack::PerformSphereTrace(USkeletalMeshComponent* meshComp) const
 {
 	TArray<FHitResult> hits;
 
@@ -18,42 +18,41 @@ TArray<FHitResult> UGP_MeleeAttack::PerformSphereTrace(USkeletalMeshComponent* m
 
 	FVector extendedSocketDir = socketTransform.GetRotation().GetForwardVector() * m_socketExtensionOffset;
 	FVector end = start - extendedSocketDir;
-	
-	TArray<AActor*> ignoreActors = { meshComp->GetOwner() };
+
+	TArray<AActor*> ignoreActors = {meshComp->GetOwner()};
+
+	EDrawDebugTrace::Type debugTraceType = EDrawDebugTrace::None;
+	if (m_drawDebugs) debugTraceType = EDrawDebugTrace::ForDuration;
 
 	UKismetSystemLibrary::SphereTraceMulti(meshComp, start, end, m_sphereTraceRadius,
 	                                       UEngineTypes::ConvertToTraceType(ECC_Visibility),
-	                                       false, ignoreActors, EDrawDebugTrace::None, hits,
+	                                       false, ignoreActors, debugTraceType, hits,
 	                                       true);
 
 	return hits;
 }
 
-void UGP_MeleeAttack::SendEventsToActors(USkeletalMeshComponent* meshComp, TArray<FHitResult> hits)
+void UGP_MeleeAttack::SendEventsToActors(const USkeletalMeshComponent* meshComp, const TArray<FHitResult> &hits) const
 {
-	AGP_BaseCharacter* meshCharacter = Cast<AGP_BaseCharacter>(meshComp->GetOwner());
-	if (!IsValid(meshCharacter) || !IsValid(meshCharacter->GetAbilitySystemComponent())) return;
-
-	for (FHitResult hit : hits)
+	for (const FHitResult & hit : hits)
 	{
-		AActor* hitActor = hit.GetActor();
-		AGP_PlayerCharacter* playerCharacter = Cast<AGP_PlayerCharacter>(hitActor);
-		
-		if (!IsValid(playerCharacter)) continue;
-		
-		FGameplayEffectContextHandle effectContext = 
-			meshCharacter->GetAbilitySystemComponent()->MakeEffectContext();
+		AGP_PlayerCharacter* playerCharacter = Cast<AGP_PlayerCharacter>(hit.GetActor());
 
+		if (!IsValid(playerCharacter) || !playerCharacter->IsAlive()) continue;
+
+		const UAbilitySystemComponent * asc = playerCharacter->GetAbilitySystemComponent();
+		if (!IsValid(asc)) continue;
+
+		FGameplayEffectContextHandle effectContext = asc->MakeEffectContext();
 		effectContext.AddHitResult(hit);
-		if (playerCharacter->IsAlive())
-		{
-			FGameplayEventData payload;
-			payload.Target = playerCharacter;
-			payload.ContextHandle = effectContext;
-			UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(meshComp->GetOwner(),
-			                                                         GPTags::Events::Enemy::MeleeTraceHit,
-			                                                         payload);
-		}
+		
+		FGameplayEventData payload;
+		payload.Target = playerCharacter;
+		payload.ContextHandle = effectContext;
+		payload.Instigator = meshComp->GetOwner();
+		UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(meshComp->GetOwner(),
+		                                                         GPTags::Events::Enemy::MeleeTraceHit,
+		                                                         payload);
 	}
 }
 
@@ -63,8 +62,8 @@ void UGP_MeleeAttack::NotifyTick(USkeletalMeshComponent* MeshComp, UAnimSequence
 	Super::NotifyTick(MeshComp, Animation, FrameDeltaTime, EventReference);
 
 	if (!IsValid(MeshComp) || !IsValid(MeshComp->GetOwner())) return;
-	
+
 	TArray<FHitResult> hits = PerformSphereTrace(MeshComp);
-	
+
 	SendEventsToActors(MeshComp, hits);
 }

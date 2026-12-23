@@ -14,22 +14,23 @@ class GAS_PROTOTYPE_API UGP_MeleeAttack : public UAnimNotifyState
 {
 	GENERATED_BODY()
 	
-	TArray<FHitResult> PerformSphereTrace(USkeletalMeshComponent * meshComp);
+	TArray<FHitResult> PerformSphereTrace(USkeletalMeshComponent * meshComp) const;
 	
-	void SendEventsToActors(USkeletalMeshComponent* meshComp, TArray<FHitResult> hits);
-
-public:
+	void SendEventsToActors(const USkeletalMeshComponent* meshComp, const TArray<FHitResult> &hits) const;
 	
-	UPROPERTY(EditDefaultsOnly, Category="GAS|Notifies", meta = (DisplayName = "Socket Name"))
+	UPROPERTY(EditAnywhere, Category="GAS|Debugs", meta = (DisplayName = "Draw Debugs"))
+	bool m_drawDebugs = true;
+	
+	UPROPERTY(EditAnywhere, Category="GAS|Socket", meta = (DisplayName = "Socket Name"))
 	FName m_socketName{"FX_Trail_01_R"};
 	
-	UPROPERTY(EditDefaultsOnly, Category="GAS|Notifies", meta = (DisplayName = "Socket Extension Offset"))
+	UPROPERTY(EditAnywhere, Category="GAS|Socket", meta = (DisplayName = "Socket Extension Offset"))
 	float m_socketExtensionOffset{40.0f};
 	
-	UPROPERTY(EditDefaultsOnly, Category="GAS|Notifies", meta = (DisplayName = "Sphere Trace Radius"))
+	UPROPERTY(EditAnywhere, Category="GAS|Socket", meta = (DisplayName = "Sphere Trace Radius"))
 	float m_sphereTraceRadius{60.0f};
-
 	
+public:
 	virtual void NotifyTick(USkeletalMeshComponent* MeshComp,
 	                        UAnimSequenceBase* Animation,
 	                        float FrameDeltaTime,
