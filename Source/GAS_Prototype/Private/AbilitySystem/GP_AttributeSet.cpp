@@ -22,7 +22,7 @@ void UGP_AttributeSet::GetLifetimeReplicatedProps(TArray<class FLifetimeProperty
 void UGP_AttributeSet::PostGameplayEffectExecute(const struct FGameplayEffectModCallbackData& Data)
 {
 	Super::PostGameplayEffectExecute(Data);
-	
+		
 	if (Data.EvaluatedData.Attribute == GetHealthAttribute() && GetHealth() <= 0.f)
 	{
 		// TODO: Send a gameplay event to the causer of this effect

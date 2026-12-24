@@ -76,7 +76,7 @@ FClosestActorWithTagResult UGP_BlueprintLibrary::FindClosestActorWithTag(const U
 	return result;
 }
 
-void UGP_BlueprintLibrary::SandDamageEventToPlayer(AActor* target, const TSubclassOf<UGameplayEffect>& damageEffect,
+void UGP_BlueprintLibrary::SendDamageEventToPlayer(AActor* target, const TSubclassOf<UGameplayEffect>& damageEffect,
 	const FGameplayEventData& payload, const FGameplayTag& dataTag, float damage)
 {
 	AGP_PlayerCharacter * playerCharacter = Cast<AGP_PlayerCharacter>(target);

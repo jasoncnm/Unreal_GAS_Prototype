@@ -34,7 +34,7 @@ void AGP_Projectile::NotifyActorBeginOverlap(AActor* OtherActor)
 	FGameplayEventData payload;
 	payload.Instigator = GetOwner();
 	payload.Target = playerCharacter;
-	UGP_BlueprintLibrary::SandDamageEventToPlayer(playerCharacter,
+	UGP_BlueprintLibrary::SendDamageEventToPlayer(playerCharacter,
 	                                              m_damageEffect, payload,
 	                                              GPTags::SetByCaller::Projectile, 
 	                                              m_damage);

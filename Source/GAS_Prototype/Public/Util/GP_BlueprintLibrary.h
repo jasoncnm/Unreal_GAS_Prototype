@@ -47,7 +47,7 @@ public:
 	                                                          const FVector& origin,
 	                                                          const FName& tag);
 	UFUNCTION(BlueprintCallable)
-	static void SandDamageEventToPlayer(AActor* target,
+	static void SendDamageEventToPlayer(AActor* target,
 	                                    const TSubclassOf<UGameplayEffect>& damageEffect,
 	                                    const FGameplayEventData& payload,
 	                                    const FGameplayTag& dataTag, float damage);
