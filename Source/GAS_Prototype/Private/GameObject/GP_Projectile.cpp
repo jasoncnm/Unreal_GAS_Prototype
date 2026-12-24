@@ -7,6 +7,7 @@
 #include "Characters/GP_PlayerCharacter.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "GameplayTag/GPTags.h"
+#include "Util/GP_BlueprintLibrary.h"
 
 
 // Sets default values
@@ -26,21 +27,18 @@ void AGP_Projectile::NotifyActorBeginOverlap(AActor* OtherActor)
 	
 	AGP_PlayerCharacter * playerCharacter = Cast<AGP_PlayerCharacter>(OtherActor);
 	if (!IsValid(playerCharacter) || !playerCharacter->IsAlive()) return;
-	
 	UAbilitySystemComponent * asc = playerCharacter->GetAbilitySystemComponent();
 	if (!IsValid(asc) || !HasAuthority()) return;
-	
 	checkf(IsValid(m_damageEffect), TEXT("Damage Effect not set."));
-	
-	FGameplayEffectContextHandle contextHandle = asc->MakeEffectContext();
-	FGameplayEffectSpecHandle specHandle = asc->MakeOutgoingSpec(m_damageEffect, 1.f, contextHandle);
 
-	UAbilitySystemBlueprintLibrary::AssignTagSetByCallerMagnitude(specHandle,
-	                                                              GPTags::SetByCaller::Projectile,
-	                                                              m_damage);
+	FGameplayEventData payload;
+	payload.Instigator = GetOwner();
+	payload.Target = playerCharacter;
+	UGP_BlueprintLibrary::SandDamageEventToPlayer(playerCharacter,
+	                                              m_damageEffect, payload,
+	                                              GPTags::SetByCaller::Projectile, 
+	                                              m_damage);
 	
-	asc->ApplyGameplayEffectSpecToSelf(*specHandle.Data.Get());
-
 	SpawnImpactEvent();
 	Destroy();
 }

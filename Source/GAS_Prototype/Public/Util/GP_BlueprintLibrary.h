@@ -5,6 +5,10 @@
 #include "CoreMinimal.h"
 #include "GP_BlueprintLibrary.generated.h"
 
+struct FGameplayTag;
+class UGameplayEffect;
+struct FGameplayEventData;
+
 UENUM(BlueprintType)
 enum class EHitDirection : uint8
 {
@@ -42,4 +46,10 @@ public:
 	static FClosestActorWithTagResult FindClosestActorWithTag(const UObject* worldContextObject,
 	                                                          const FVector& origin,
 	                                                          const FName& tag);
+	UFUNCTION(BlueprintCallable)
+	static void SandDamageEventToPlayer(AActor* target,
+	                                    const TSubclassOf<UGameplayEffect>& damageEffect,
+	                                    const FGameplayEventData& payload,
+	                                    const FGameplayTag& dataTag, float damage);
+
 };

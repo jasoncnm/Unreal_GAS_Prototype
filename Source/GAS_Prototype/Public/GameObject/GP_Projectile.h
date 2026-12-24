@@ -30,6 +30,6 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category= "GAS|Damage",
 		meta = (DisplayName = "Damage", ExposeOnSpawn, ClampMin="0.0"))
-	float m_damage{-5.0f};
+	float m_damage{5.0f};
 
 };

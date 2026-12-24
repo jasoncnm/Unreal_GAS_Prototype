@@ -37,5 +37,14 @@ namespace GPTags
 			UE_DEFINE_GAMEPLAY_TAG_COMMENT(MeleeTraceHit, "GPTags.Events.Enemy.MeleeTraceHit",
 										   "Tag for the Enemy Melee Trace Hit");
 		}
+
+		namespace Player
+		{
+			UE_DEFINE_GAMEPLAY_TAG_COMMENT(HitReact, "GPTags.Events.Player.HitReact",
+			                               "Tag for the Player HitReact Event");
+			UE_DEFINE_GAMEPLAY_TAG_COMMENT(Death, "GPTags.Events.Player.Death",
+			                               "Tag for the Player Death Event");
+		}
+		
 	}
 }
